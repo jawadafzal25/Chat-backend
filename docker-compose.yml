@@ -1,0 +1,35 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: chat_app
+    ports:
+      - "8000:80"
+    volumes:
+      - .:/var/www/html
+    depends_on:
+      - mongodb
+      - mailhog
+    environment:
+      DB_CONNECTION: mongodb
+      DB_URI: mongodb://mongodb:27017
+      DB_DATABASE: chat
+
+  mongodb:
+    image: mongo:6
+    container_name: chat_mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  mailhog:
+    image: mailhog/mailhog
+    container_name: chat_mailhog
+    ports:
+      - "1025:1025"
+      - "8025:8025"
+
+volumes:
+  mongo_data:
